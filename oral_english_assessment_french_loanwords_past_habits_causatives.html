@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oral English &amp; Grammar Assessment</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        /* ==========================================
+           1. CORE DESIGN TOKENS & BASE STYLES
+           ========================================== */
+        :root {
+            --navy: #0f172a;
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --teal: #0d9488;
+            --teal-light: #f0fdfa;
+            --accent: #e11d48;
+            --success: #059669;
+            --amber: #d97706;
+            --bg-page: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        /* ==========================================
+           2. SCREEN TRANSITIONS & ANIMATIONS
+           ========================================== */
+        .screen {
+            display: none;
+            flex-direction: column;
+            padding: 36px 40px;
+            min-height: 650px;
+        }
+
+        .active-screen {
+            display: flex;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        .animate-card {
+            animation: slideUp 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse-rec {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+            70% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(225, 29, 72, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        }
+
+        /* ==========================================
+           3. SHELL & HEADER
+           ========================================== */
+        .app-shell {
+            width: 980px;
+            max-width: 100%;
+            background: var(--card-bg);
+            border-radius: 22px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            position: relative;
+            margin: 16px;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .header-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--teal);
+            background: var(--teal-light);
+            border: 1px solid #99f6e4;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .header-title {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .header-sub {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .school-logo {
+            height: 52px;
+            object-fit: contain;
+        }
+
+        /* ==========================================
+           4. BUTTONS & FORM CONTROLS
+           ========================================== */
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 13px 26px;
+            font-size: 14.5px;
+            font-weight: 700;
+            font-family: inherit;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            align-self: flex-end;
+            margin-top: auto;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+        .btn-primary:hover { background: #172554; transform: translateY(-1px); }
+        .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .btn-pill {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 13.5px;
+            font-weight: 700;
+            font-family: inherit;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+        }
+        .btn-pill:hover { background: #172554; transform: translateY(-1px); }
+        .btn-pill:disabled { background: #94a3b8; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .btn-stop {
+            display: none;
+            margin-top: 14px;
+            background: #fff1f2;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: inherit;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-stop:hover { background: var(--accent); color: white; }
+        .btn-stop:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-next {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+        }
+        .btn-next:hover { background: #047857; transform: translateY(-1px); }
+        .btn-next:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .callout-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--teal);
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .field-input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 14.5px;
+            font-family: inherit;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .field-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+        }
+
+        /* ==========================================
+           5. WORKSPACE & SECTION CARDS
+           ========================================== */
+        .panel-surface {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            gap: 24px;
+        }
+
+        .part-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .part-card {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+        }
+
+        .part-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .col-left {
+            flex: 1.4;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .col-right {
+            flex: 0.95;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .col-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .prompt-card {
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 22px;
+            flex: 1;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .french-highlight {
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border-bottom: 2px solid #f59e0b;
+        }
+
+        .marker-pill-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .marker-chip {
+            font-size: 11.5px;
+            font-weight: 600;
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .recorder-card {
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mic-icon {
+            width: 54px;
+            height: 54px;
+            fill: #64748b;
+            background: #f1f5f9;
+            border-radius: 50%;
+            padding: 12px;
+            transition: all 0.25s;
+        }
+        .mic-icon.recording {
+            fill: white;
+            background: var(--accent);
+            animation: pulse-rec 1.8s infinite;
+        }
+
+        .timer-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            margin-top: 14px;
+            overflow: hidden;
+            display: none;
+        }
+        .timer-fill {
+            height: 100%;
+            width: 100%;
+            background: var(--accent);
+            border-radius: 999px;
+        }
+
+        /* ==========================================
+           6. EVALUATION & FEEDBACK PANEL
+           ========================================== */
+        .feedback-box {
+            display: none;
+            margin-top: 20px;
+            border-radius: 16px;
+            padding: 20px 22px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            animation: slideUp 0.3s ease-out forwards;
+        }
+        .feedback-box.pass {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+        .feedback-box.fail {
+            background: #fff1f2;
+            border-color: #fda4af;
+        }
+        .feedback-box.neutral {
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
+
+        .feedback-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .score-tag {
+            padding: 4px 13px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: white;
+        }
+        .tag-pass { background: var(--success); }
+        .tag-fail { background: var(--accent); }
+        .tag-info { background: var(--primary); }
+
+        .transcript-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .word-grid {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            line-height: 1.95;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .tok-ok {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1px 6px;
+            margin: 2px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .tok-miss {
+            display: inline-block;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1px 6px;
+            margin: 2px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .pron-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .pron-item {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-mini-audio {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-mini-audio:hover { background: #d97706; }
+
+        .key-card {
+            background: white;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .kw-hit {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin: 2px;
+        }
+        .kw-miss {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin: 2px;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
+        .dot.done { background: var(--teal); }
+        .dot.current { background: var(--primary); transform: scale(1.2); }
+
+        /* ==========================================
+           7. LOADER & SUMMARY REPORT
+           ========================================== */
+        #loader {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.97);
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+        .spinner {
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 0.9s linear infinite;
+            margin-bottom: 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .summary-hero {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .stat-tile {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+        .stat-lbl {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .review-block {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        @media print {
+            body { background: white; }
+            .app-shell { box-shadow: none; border: none; margin: 0; width: 100%; }
+            .no-print { display: none !important; }
+        }
+
+        @media (max-width: 780px) {
+            body { align-items: flex-start; }
+            .app-shell { margin: 0; border-radius: 0; }
+            .screen { padding: 20px; }
+            .panel-surface { flex-direction: column; }
+            .part-grid { grid-template-columns: 1fr; }
+            .summary-hero { grid-template-columns: repeat(2, 1fr); }
+            .header-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- WHISPER ENGINE LOADER -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <h2 style="color: var(--navy); margin: 0 0 8px;">Initializing Local Whisper Speech Engine</h2>
+        <p id="loader-text" style="color: var(--text-muted); margin: 0;">Preparing speech recognition model...</p>
+    </div>
+
+    <!-- SCREEN 0: STUDENT REGISTRATION -->
+    <div id="screen-register" class="screen active-screen">
+        <div class="header-bar">
+            <div>
+                <span class="header-badge">Oral Fluency &amp; Grammar Check</span>
+                <h1 class="header-title">English Speaking &amp; Pronunciation Assessment</h1>
+                <div class="header-sub">French Loanwords • Used to &amp; Would • Causative Have/Get • Movie Discourse Markers</div>
+            </div>
+            <img src="https://raw.githubusercontent.com/jeffersondejesusarriola-collab/SectionF/main/logo.webp" alt="ETNS Logo" class="school-logo">
+        </div>
+
+        <div class="callout-box">
+            <strong>Welcome!</strong> Enter your student details below to generate your personalized spoken evaluation and printable answer key at the end of the session.
+        </div>
+
+        <div class="panel-surface" style="flex-direction: column; gap: 16px;">
+            <div>
+                <label class="field-label" for="input-name">Full Name <span style="color: var(--accent);">*</span></label>
+                <input type="text" id="input-name" class="field-input" placeholder="e.g. Andrea Sofia Ramirez" autocomplete="name">
+            </div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label class="field-label" for="input-group">Course / Group</label>
+                    <input type="text" id="input-group" class="field-input" placeholder="e.g. Upper-Intermediate B2" autocomplete="off">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label class="field-label" for="input-id">Student ID (Optional)</label>
+                    <input type="text" id="input-id" class="field-input" placeholder="e.g. 2026-089" autocomplete="off">
+                </div>
+            </div>
+            <p id="reg-error" style="font-size: 13px; color: var(--accent); font-weight: 600; margin: 0; min-height: 18px;"></p>
+        </div>
+
+        <button class="btn-primary" id="btn-continue-reg" style="margin-top: 24px;">Continue to Microphone Setup →</button>
+    </div>
+
+    <!-- SCREEN 1: MICROPHONE & WHISPER CALIBRATION -->
+    <div id="screen-mic" class="screen">
+        <div class="header-bar">
+            <div>
+                <span class="header-badge">Step 1 • Audio Setup</span>
+                <h1 class="header-title">Microphone &amp; Whisper AI Calibration</h1>
+                <div class="header-sub">Verify your microphone before starting the 3 speaking parts</div>
+            </div>
+            <img src="https://raw.githubusercontent.com/jeffersondejesusarriola-collab/SectionF/main/logo.webp" alt="ETNS Logo" class="school-logo">
+        </div>
+
+        <div class="callout-box">
+            <strong>How it works:</strong> Your browser runs the Whisper speech-to-text model locally to transcribe your reading passages, grammar explanations, and movie responses.
+        </div>
+
+        <div class="panel-surface" style="flex-direction: column; gap: 14px;">
+            <div style="font-weight: 700; font-size: 14.5px; color: var(--navy);">
+                Click below to grant microphone access and load Whisper:
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                <button class="btn-pill" id="btn-load-whisper" style="background: #2563eb;">🎙 Enable Mic &amp; Load Whisper</button>
+                <button class="btn-pill" id="btn-sample-rec" style="display: none; background: var(--teal);">▶ Test Voice Sample</button>
+                <button class="btn-pill" id="btn-sample-stop" style="display: none; background: var(--accent);">⏹ Stop &amp; Transcribe</button>
+            </div>
+            <p id="mic-status" style="font-size: 13.5px; color: var(--text-muted); margin: 2px 0 0; font-weight: 500;"></p>
+            <div id="sample-result" style="display: none; background: white; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; font-size: 13.5px;">
+                <strong style="color: var(--primary);">Whisper Transcript:</strong> <span id="sample-text"></span>
+                <div style="margin-top: 8px;"><audio id="sample-audio" controls style="width: 100%; height: 32px;"></audio></div>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="btn-to-overview" disabled style="margin-top: 24px;">View Assessment Structure →</button>
+    </div>
+
+    <!-- SCREEN 2: ASSESSMENT STRUCTURE OVERVIEW -->
+    <div id="screen-overview" class="screen">
+        <div class="header-bar">
+            <div>
+                <span class="header-badge">Step 2 • Assessment Blueprint</span>
+                <h1 class="header-title">Three-Part Oral Assessment Overview</h1>
+                <div class="header-sub">14 interactive spoken tasks across pronunciation, grammar, and movie fluency</div>
+            </div>
+            <img src="https://raw.githubusercontent.com/jeffersondejesusarriola-collab/SectionF/main/logo.webp" alt="ETNS Logo" class="school-logo">
+        </div>
+
+        <div class="part-grid" id="overview-cards">
+            <!-- Populated dynamically -->
+        </div>
+
+        <div class="callout-box" style="margin-top: 20px; border-left-color: var(--primary);">
+            <strong>Tip for Part 1 (French-Origin Words):</strong> Pay special attention to silent endings and French vowel sounds in words like <em>ballet, buffet, debris, rapport, genre, queue, entree, subtle, mortgage,</em> and <em>boutique</em>.
+        </div>
+
+        <button class="btn-primary" id="btn-begin-test" style="margin-top: 16px;">Start Part 1 →</button>
+    </div>
+
+    <!-- SCREEN 3: SECTION TRANSITION BANNER -->
+    <div id="screen-part-intro" class="screen">
+        <div class="header-bar">
+            <div>
+                <span class="header-badge" id="part-intro-badge">Part 1 of 3</span>
+                <h1 class="header-title" id="part-intro-title">Part Title</h1>
+                <div class="header-sub" id="part-intro-sub">Task instructions and example</div>
+            </div>
+            <img src="https://raw.githubusercontent.com/jeffersondejesusarriola-collab/SectionF/main/logo.webp" alt="ETNS Logo" class="school-logo">
+        </div>
+
+        <div class="panel-surface animate-card" id="part-intro-card" style="flex-direction: column; gap: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <strong style="font-size: 15px; color: var(--navy);">Directions:</strong>
+                <button class="btn-pill" id="btn-read-directions" style="padding: 6px 14px; font-size: 12px; background: var(--teal);">🔊 Listen to Directions</button>
+            </div>
+            <div style="background: white; border: 1px dashed #94a3b8; border-radius: 12px; padding: 16px 18px; font-size: 15px; line-height: 1.65; color: #1e293b;" id="part-intro-desc"></div>
+
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 240px; background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;">
+                    <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">Example Prompt</div>
+                    <div style="font-size: 14px; color: #334155;" id="part-intro-ex1"></div>
+                </div>
+                <div style="flex: 1; min-width: 240px; background: var(--primary-light); border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px 16px;">
+                    <div style="font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 6px;">Model Spoken Response</div>
+                    <div style="font-size: 14px; color: #1e3a8a; font-style: italic;" id="part-intro-ex2"></div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="btn-enter-part" style="margin-top: 24px;">Begin Questions →</button>
+    </div>
+
+    <!-- SCREEN 4: ACTIVE QUESTION WORKSPACE -->
+    <div id="screen-workspace" class="screen">
+        <div class="header-bar">
+            <div>
+                <span class="header-badge" id="ws-badge">Part 1 • Read Aloud</span>
+                <h1 class="header-title" id="ws-title">Passage 1 of 3</h1>
+                <div class="header-sub" id="ws-subtitle">Read the paragraph aloud clearly.</div>
+            </div>
+            <img src="https://raw.githubusercontent.com/jeffersondejesusarriola-collab/SectionF/main/logo.webp" alt="ETNS Logo" class="school-logo">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 13.5px; font-weight: 700; color: var(--text-muted);" id="ws-counter">Item 1 of 3</span>
+            <span style="font-size: 12.5px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 4px 12px; border-radius: 999px;" id="ws-topic">Topic</span>
+        </div>
+
+        <div class="panel-surface animate-card" id="ws-panel">
+            <!-- Left Prompt Column -->
+            <div class="col-left">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
+                    <span class="col-title" id="ws-left-label" style="margin: 0;">Read aloud:</span>
+                    <button class="btn-pill" id="btn-tts-prompt" style="display: none; padding: 5px 12px; font-size: 12px; background: var(--teal);">🔊 Listen to Question</button>
+                </div>
+                <div class="prompt-card">
+                    <div id="ws-prompt-body"></div>
+                    <div id="ws-prompt-footer" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 13px; color: #475569;"></div>
+                </div>
+            </div>
+
+            <!-- Right Recorder Column -->
+            <div class="col-right">
+                <span class="col-title">Voice Recording Console:</span>
+                <div class="recorder-card">
+                    <svg class="mic-icon" id="ws-mic-icon" viewBox="0 0 24 24">
+                        <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+                    </svg>
+                    <div id="ws-rec-status" style="margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--text-muted);">Ready to record</div>
+                    <div id="ws-timer-text" style="display: none; margin-top: 6px; font-size: 20px; font-weight: 800; color: var(--accent);">00:30</div>
+                    <div class="timer-track" id="ws-timer-track"><div class="timer-fill" id="ws-timer-fill"></div></div>
+
+                    <button class="btn-pill" id="btn-rec-start" style="margin-top: 16px;">🎙 Start Recording</button>
+                    <button class="btn-stop" id="btn-rec-stop">⏹ Done? Stop &amp; Evaluate</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHISPER FEEDBACK & EVALUATION PANEL -->
+        <div class="feedback-box" id="ws-feedback">
+            <div class="feedback-top">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span class="score-tag tag-pass" id="fb-pill">Score: 95%</span>
+                    <strong id="fb-headline" style="font-size: 14px; color: #065f46;">Great job!</strong>
+                </div>
+                <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Transcribed by Whisper AI</span>
+            </div>
+
+            <div class="transcript-card">
+                <strong style="font-size: 11.5px; text-transform: uppercase; color: var(--primary); display: block; margin-bottom: 4px;">Your Spoken Transcript:</strong>
+                <span id="fb-transcript"></span>
+                <div id="fb-audio-box" style="display: none; margin-top: 8px;">
+                    <audio id="fb-audio" controls style="width: 100%; height: 32px;"></audio>
+                </div>
+            </div>
+
+            <div id="fb-details"></div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <div class="footer-nav">
+            <span id="ws-lock-hint" style="font-size: 13px; font-weight: 600; color: var(--text-muted);">
+                Record your response to unlock the next item.
+            </span>
+            <button class="btn-next" id="btn-ws-next" disabled>Next Item →</button>
+        </div>
+
+        <div class="step-dots" id="ws-dots"></div>
+    </div>
+
+    <!-- SCREEN 5: FINAL PERFORMANCE REPORT & ANSWER KEY -->
+    <div id="screen-summary" class="screen" style="overflow-y: auto;">
+        <div class="header-bar">
+            <div>
+                <span class="header-badge">Completed Assessment Report</span>
+                <h1 class="header-title">Oral Fluency &amp; Grammar Summary</h1>
+                <div class="header-sub" id="sum-meta">Student: -- • Group: -- • Date: --</div>
+            </div>
+            <img src="https://raw.githubusercontent.com/jeffersondejesusarriola-collab/SectionF/main/logo.webp" alt="ETNS Logo" class="school-logo">
+        </div>
+
+        <div class="summary-hero">
+            <div class="stat-tile">
+                <div class="stat-num" id="stat-overall" style="color: var(--teal);">--%</div>
+                <div class="stat-lbl">Overall Score</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-num" id="stat-p1">--%</div>
+                <div class="stat-lbl">Part 1: French Loanwords</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-num" id="stat-p2">--%</div>
+                <div class="stat-lbl">Part 2: Used to &amp; Causatives</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-num" id="stat-p3">--%</div>
+                <div class="stat-lbl">Part 3: Movie Discourse</div>
+            </div>
+        </div>
+
+        <div class="callout-box" style="border-left-color: var(--success); background: #ecfdf5;">
+            <strong style="color: #065f46;">Performance Feedback:</strong>
+            <ul id="sum-feedback-list" style="margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; color: #064e3b; line-height: 1.65;"></ul>
+        </div>
+
+        <h3 style="color: var(--navy); font-size: 17px; margin: 18px 0 12px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px;">
+            Complete Itemized Answer Key &amp; Student Transcripts
+        </h3>
+        <div id="sum-answer-key"></div>
+
+        <div class="no-print" style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+            <button class="btn-primary" onclick="window.print()" style="margin: 0; background: var(--navy);">🖨 Print / Save PDF</button>
+            <button class="btn-primary" onclick="location.reload()" style="margin: 0; background: var(--teal);">Start New Session</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ==========================================
+    // 1. ASSESSMENT CONTENT (3 FRENCH READINGS, USED TO/WOULD & CAUSATIVES, MOVIE EXPERIENCES)
+    // ==========================================
+    const assessmentParts = [
+        {
+            id: 'P1',
+            badge: 'Part 1 of 3 • Read Aloud',
+            title: 'Part 1: French-Origin Vocabulary in Context',
+            shortTask: 'Read 3 passages aloud featuring French loanwords & idioms (≥ 70% score required)',
+            ruleLabel: '3 Readings • 70% Gate',
+            directions: 'Read each paragraph aloud clearly at a natural pace. Each passage intentionally includes French-origin words and idioms from your class notes (highlighted in amber). Score at least 70.0% (word accuracy + spoken effort) to unlock the next reading.',
+            examplePrompt: '"The chef prepared a delicate entree for the boutique hotel guests."',
+            exampleResponse: '[Pronounce "chef" as "Shef", "entree" as "Ahn-tray", and "boutique" as "Boo-TEEK"]',
+            timerSeconds: 60,
+            items: [
+                {
+                    topic: 'Reading 1 of 3 • Culinary Arts & Career Growth',
+                    rawText: 'When Daniel first started working as a junior chef at a boutique hotel downtown, he needed a few weeks to get the hang of the fast-paced kitchen routine. Instead of serving a standard buffet, the restaurant focuses on a specialized culinary niche where every entree is plated like a work of art. Yesterday, a senior colleague helped Daniel update his resume and encouraged him to apply for the executive pastry position opening next spring.',
+                    displayHtml: 'When Daniel first started working as a junior <span class="french-highlight">chef</span> at a <span class="french-highlight">boutique</span> hotel downtown, he needed a few weeks to <span class="french-highlight">get the hang of</span> the fast-paced kitchen routine. Instead of serving a standard <span class="french-highlight">buffet</span>, the restaurant focuses on a specialized culinary <span class="french-highlight">niche</span> where every <span class="french-highlight">entree</span> is plated like a work of art. Yesterday, a senior <span class="french-highlight">colleague</span> helped Daniel update his <span class="french-highlight">resume</span> and encouraged him to apply for the executive pastry position opening next spring.',
+                    frenchGuide: [
+                        { word: 'chef', phonetic: 'Shef' },
+                        { word: 'boutique', phonetic: 'Boo-TEEK' },
+                        { word: 'get the hang of', phonetic: 'Idiom: master a skill' },
+                        { word: 'buffet', phonetic: 'Buh-fay' },
+                        { word: 'niche', phonetic: 'Neesh' },
+                        { word: 'entree', phonetic: 'Ahn-tray' },
+                        { word: 'colleague', phonetic: 'KAH-Leeg' },
+                        { word: 'resume', phonetic: 'Re-ZOO-may' }
+                    ]
+                },
+                {
+                    topic: 'Reading 2 of 3 • Theater Arts & Audience Rapport',
+                    rawText: 'Performing contemporary ballet requires years of discipline, especially for dancers who want to join an elite international company. Although this artistic genre may look effortless from the front row, only a naive spectator would ignore the grueling rehearsals behind each performance. During Friday’s premiere, the lead soloist built an immediate rapport with the audience through subtle facial expressions and graceful movements that told the entire story without a single spoken word.',
+                    displayHtml: 'Performing contemporary <span class="french-highlight">ballet</span> requires years of discipline, especially for dancers who want to join an <span class="french-highlight">elite</span> international company. Although this artistic <span class="french-highlight">genre</span> may look effortless from the front row, only a <span class="french-highlight">naive</span> spectator would ignore the grueling rehearsals behind each performance. During Friday’s premiere, the lead soloist built an immediate <span class="french-highlight">rapport</span> with the audience through <span class="french-highlight">subtle</span> facial expressions and graceful movements that told the entire story without a single spoken word.',
+                    frenchGuide: [
+                        { word: 'ballet', phonetic: 'Ba-lay' },
+                        { word: 'elite', phonetic: 'Ih-LEET' },
+                        { word: 'genre', phonetic: 'Zhahn-ruh' },
+                        { word: 'naive', phonetic: 'nah-EEV' },
+                        { word: 'rapport', phonetic: 'Ra-POR' },
+                        { word: 'subtle', phonetic: 'SUH-tl' }
+                    ]
+                },
+                {
+                    topic: 'Reading 3 of 3 • Property Recovery & Financial Planning',
+                    rawText: 'After a severe coastal storm scattered debris across the main avenue, local shopkeepers had to get by on backup generators while utility crews cleared the streets. On Monday morning, Claire waited in a long queue at the community bank with a sealed envelope containing her mortgage documents and a real estate brochure. Before approving the renovation loan, the inspector visited the property to gauge the structural condition of the roof and windows.',
+                    displayHtml: 'After a severe coastal storm scattered <span class="french-highlight">debris</span> across the main avenue, local shopkeepers had to <span class="french-highlight">get by</span> on backup generators while utility crews cleared the streets. On Monday morning, Claire waited in a long <span class="french-highlight">queue</span> at the community bank with a sealed <span class="french-highlight">envelope</span> containing her <span class="french-highlight">mortgage</span> documents and a real estate <span class="french-highlight">brochure</span>. Before approving the renovation loan, the inspector visited the property to <span class="french-highlight">gauge</span> the structural condition of the roof and windows.',
+                    frenchGuide: [
+                        { word: 'debris', phonetic: 'duh-Bree' },
+                        { word: 'get by', phonetic: 'Idiom: manage / survive' },
+                        { word: 'queue', phonetic: 'Kyoo' },
+                        { word: 'envelope', phonetic: 'Ahn-vuh-LOHP' },
+                        { word: 'mortgage', phonetic: 'Mor-gij' },
+                        { word: 'brochure', phonetic: 'Bro-Shur' },
+                        { word: 'gauge', phonetic: 'GAYJ' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'P2',
+            badge: 'Part 2 of 3 • Check the Mistakes (30s)',
+            title: 'Part 2: Used to & Would • Causative Have & Get',
+            shortTask: 'Identify the error in 6 sentences and explain the rule aloud in 30 seconds',
+            ruleLabel: '6 Errors • 30s Explanation',
+            directions: 'Each sentence below contains a grammar mistake involving "used to / would" or causative "have / get". You have 30 seconds to explain aloud what the error is, why it is incorrect, and how to say the sentence properly.',
+            examplePrompt: '"When I was younger, I would live in a quiet coastal town."',
+            exampleResponse: '"The error is would live. Live is a stative verb, so we must use used to: I used to live in a quiet coastal town."',
+            timerSeconds: 30,
+            items: [
+                {
+                    topic: 'Error 1 of 6 • Would vs. Used to (Stative Verbs)',
+                    incorrect: 'When my grandparents were younger, they would own a small bakery near the central plaza.',
+                    correct: 'When my grandparents were younger, they used to own a small bakery near the central plaza.',
+                    explanation: '"Own" is a stative verb describing possession rather than a repeated action. We cannot use "would" for past states; we must use "used to own".',
+                    keywords: ['would', 'used to', 'stative', 'state', 'own', 'possession', 'action']
+                },
+                {
+                    topic: 'Error 2 of 6 • Used to in Questions (Base Form)',
+                    incorrect: 'Did your family used to travel to the mountains every summer before you moved here?',
+                    correct: 'Did your family use to travel to the mountains every summer before you moved here?',
+                    explanation: 'In questions and negatives with "did" or "didn’t", the auxiliary already carries the past tense, so we use the base form "use to" without the final "-d".',
+                    keywords: ['used to', 'use to', 'did', 'auxiliary', 'base form', 'without d', 'question']
+                },
+                {
+                    topic: 'Error 3 of 6 • Be Used to + Gerund (-ing)',
+                    incorrect: 'At first the night shift felt exhausting, but now I am used to work until midnight.',
+                    correct: 'At first the night shift felt exhausting, but now I am used to working until midnight.',
+                    explanation: '"Be used to" means "to be accustomed to". Here "to" is a preposition, so it must be followed by a gerund ("working"), not the base verb ("work").',
+                    keywords: ['work', 'working', 'gerund', 'ing', 'accustomed', 'be used to', 'preposition']
+                },
+                {
+                    topic: 'Error 4 of 6 • Active Causative with Have (Have + Person + Base Verb)',
+                    incorrect: 'Before our road trip last weekend, we had the mechanic checked the brakes and tires.',
+                    correct: 'Before our road trip last weekend, we had the mechanic check the brakes and tires.',
+                    explanation: 'In the active causative structure (have + person + base verb), we use the bare infinitive "check" without "-ed". (Alternatively, passive causative: "had the brakes and tires checked").',
+                    keywords: ['checked', 'check', 'base verb', 'infinitive', 'causative', 'mechanic', 'past participle']
+                },
+                {
+                    topic: 'Error 5 of 6 • Active Causative with Get (Get + Person + To + Verb)',
+                    incorrect: 'After calling customer support three times, Sofia finally got the technician fix her internet router.',
+                    correct: 'After calling customer support three times, Sofia finally got the technician to fix her internet router.',
+                    explanation: 'Unlike "have + person + base verb", the active causative with "get" requires "to" before the verb: "get + person + to + base verb" ("got the technician to fix").',
+                    keywords: ['fix', 'to fix', 'infinitive', 'to', 'get', 'causative', 'technician']
+                },
+                {
+                    topic: 'Error 6 of 6 • Passive Causative with Get (Get + Object + Past Participle)',
+                    incorrect: 'I need to get my passport renew at the embassy before I book our flights next month.',
+                    correct: 'I need to get my passport renewed at the embassy before I book our flights next month.',
+                    explanation: 'When arranging for someone else to perform a service on an object (get + object + past participle), we must use the past participle "renewed", not the base form "renew".',
+                    keywords: ['renew', 'renewed', 'past participle', 'causative', 'passive', 'passport', 'service']
+                }
+            ]
+        },
+        {
+            id: 'P3',
+            badge: 'Part 3 of 3 • Open-Ended Speaking (30s)',
+            title: 'Part 3: Movie Experiences & Conversational Discourse Markers',
+            shortTask: 'Answer 5 open questions about movie experiences using natural discourse markers',
+            ruleLabel: '5 Questions • Discourse Markers',
+            directions: 'Answer each question about your movie experiences naturally in complete sentences. Try to include conversational discourse markers such as "actually", "honestly", "to be honest", "you know", "I mean", "well", "in fact", or "at the end of the day".',
+            examplePrompt: '"What is one of the most memorable movie experiences you have ever had?"',
+            exampleResponse: '"Honestly, watching Dune in IMAX was unforgettable. I mean, the sound design was incredible, and in fact, I went back to see it twice."',
+            timerSeconds: 30,
+            items: [
+                {
+                    topic: 'Movie Question 1 of 5 • Memorable Cinema Experiences',
+                    prompt: 'Tell me about one of the most memorable movie experiences you have ever had in a theater or at home. What made that night stand out?',
+                    suggestedMarkers: ['Honestly', 'Actually', 'To be honest', 'You know', 'I mean', 'In fact', 'Well'],
+                    keywords: ['honestly', 'actually', 'to be honest', 'you know', 'i mean', 'in fact', 'well', 'basically', 'kind of', 'sort of'],
+                    sampleAnswer: 'Honestly, watching Oppenheimer in a packed theater was unforgettable. I mean, the entire audience was completely silent during the final scene, and in fact, we stayed in the lobby discussing it for an hour.'
+                },
+                {
+                    topic: 'Movie Question 2 of 5 • Favorite Genres & Storytelling',
+                    prompt: 'What film genre do you enjoy watching the most, and what kind of plot twist or character arc usually keeps you hooked?',
+                    suggestedMarkers: ['Well', 'Actually', 'To be honest', 'For instance', 'I mean', 'Basically', 'You know'],
+                    keywords: ['well', 'actually', 'to be honest', 'honestly', 'for instance', 'for example', 'i mean', 'basically', 'you know', 'in fact'],
+                    sampleAnswer: 'Well, I am a huge fan of psychological thrillers and sci-fi films. To be honest, I love stories where subtle clues appear early on, and basically, you only realize the truth in the final ten minutes.'
+                },
+                {
+                    topic: 'Movie Question 3 of 5 • A Film That Changed Your Perspective',
+                    prompt: 'Have you ever watched a movie that surprised you or changed how you think about a real-life issue? Explain what happened in the story.',
+                    suggestedMarkers: ['To be honest', 'As a matter of fact', 'In fact', 'Actually', 'You know', 'At the end of the day'],
+                    keywords: ['to be honest', 'honestly', 'as a matter of fact', 'in fact', 'actually', 'you know', 'i mean', 'at the end of the day', 'well'],
+                    sampleAnswer: 'As a matter of fact, watching The Pursuit of Happyness really changed how I view perseverance. You know, seeing how the main character refused to give up taught me that at the end of the day, resilience matters most.'
+                },
+                {
+                    topic: 'Movie Question 4 of 5 • Movie Theater vs. Streaming at Home',
+                    prompt: 'Do you prefer watching new movies on the big screen at a cinema or streaming them comfortably at home? Explain your preference.',
+                    suggestedMarkers: ['On the other hand', 'Honestly', 'To be honest', 'Actually', 'Well', 'At the end of the day', 'I mean'],
+                    keywords: ['on the other hand', 'honestly', 'to be honest', 'actually', 'well', 'at the end of the day', 'i mean', 'you know', 'basically'],
+                    sampleAnswer: 'To be honest, I love the giant screen and surround sound of a movie theater for action films. On the other hand, streaming at home lets me pause whenever I want, so at the end of the day, it depends on the genre.'
+                },
+                {
+                    topic: 'Movie Question 5 of 5 • Unforgettable Soundtracks & Acting',
+                    prompt: 'Think of a movie soundtrack or actor’s performance that left a lasting impression on you. Why was it so effective?',
+                    suggestedMarkers: ['You know', 'I mean', 'Actually', 'Frankly', 'In fact', 'By the way', 'Kind of'],
+                    keywords: ['you know', 'i mean', 'actually', 'honestly', 'frankly', 'in fact', 'by the way', 'kind of', 'sort of', 'well'],
+                    sampleAnswer: 'You know, Hans Zimmer’s soundtrack for Interstellar always gives me chills. I mean, the organ music builds so much emotion, and frankly, the scene wouldn’t feel half as powerful without that score.'
+                }
+            ]
+        }
+    ];
+
+    // ==========================================
+    // 2. APPLICATION STATE
+    // ==========================================
+    const appState = {
+        partIdx: 0,
+        itemIdx: 0,
+        records: [],
+        studentName: '',
+        studentGroup: '',
+        studentId: '',
+        canAdvance: false
+    };
+
+    let transcriber = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recorderMimeType = 'audio/webm';
+    let isRecording = false;
+    let timerTimeout = null;
+    let timerInterval = null;
+    let currentAudioUrl = null;
+
+    let sampleRecorder = null;
+    let sampleChunks = [];
+
+    // ==========================================
+    // 3. REGISTRATION & WHISPER INITIALIZATION
+    // ==========================================
+    function submitRegistration() {
+        const nameVal = document.getElementById('input-name').value.trim();
+        const groupVal = document.getElementById('input-group').value.trim();
+        const idVal = document.getElementById('input-id').value.trim();
+        const errEl = document.getElementById('reg-error');
+
+        if (!nameVal) {
+            errEl.innerText = 'Please enter your full name to continue.';
+            return;
+        }
+        errEl.innerText = '';
+        appState.studentName = nameVal;
+        appState.studentGroup = groupVal || 'General Group';
+        appState.studentId = idVal;
+        showScreen('screen-mic');
+    }
+
+    document.getElementById('btn-continue-reg').addEventListener('click', submitRegistration);
+    ['input-name', 'input-group', 'input-id'].forEach(id => {
+        document.getElementById(id).addEventListener('keydown', e => {
+            if (e.key === 'Enter') submitRegistration();
+        });
+    });
+
+    function pickSupportedMimeType() {
+        const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+        if (typeof MediaRecorder.isTypeSupported === 'function') {
+            for (const type of candidates) {
+                if (MediaRecorder.isTypeSupported(type)) return type;
+            }
+        }
+        return '';
+    }
+
+    document.getElementById('btn-load-whisper').addEventListener('click', async () => {
+        const statusEl = document.getElementById('mic-status');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            statusEl.innerText = 'Error: Your browser does not support microphone recording. Please use Chrome, Edge, or Firefox.';
+            statusEl.style.color = '#e11d48';
+            return;
+        }
+        if (typeof window.MediaRecorder === 'undefined') {
+            statusEl.innerText = 'Error: MediaRecorder is unavailable in this browser.';
+            statusEl.style.color = '#e11d48';
+            return;
+        }
+
+        try {
+            statusEl.innerText = 'Requesting microphone permission...';
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            stream.getTracks().forEach(t => t.stop());
+
+            document.getElementById('loader').style.display = 'flex';
+            const loaderText = document.getElementById('loader-text');
+
+            const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+            env.allowLocalModels = false;
+
+            transcriber = await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
+                progress_callback: data => {
+                    if (data.status === 'progress' && typeof data.progress === 'number') {
+                        loaderText.innerText = `Downloading Whisper speech recognition model... ${Math.round(data.progress)}%`;
+                    } else if (data.status === 'ready') {
+                        loaderText.innerText = 'Finalizing audio engine...';
+                    }
+                }
+            });
+
+            document.getElementById('loader').style.display = 'none';
+            statusEl.innerText = 'Microphone and Whisper AI are ready! You may test your voice below or proceed.';
+            statusEl.style.color = '#059669';
+            document.getElementById('btn-load-whisper').style.display = 'none';
+            document.getElementById('btn-sample-rec').style.display = 'inline-block';
+            document.getElementById('btn-to-overview').disabled = false;
+        } catch (err) {
+            document.getElementById('loader').style.display = 'none';
+            console.error('Whisper calibration error:', err);
+            statusEl.innerText = err && err.name === 'NotAllowedError'
+                ? 'Microphone permission denied. Please allow microphone access in your browser settings.'
+                : 'Could not initialize Whisper AI. Please check your internet connection and try again.';
+            statusEl.style.color = '#e11d48';
+        }
+    });
+
+    // Optional live calibration check
+    document.getElementById('btn-sample-rec').addEventListener('click', async () => {
+        const statusEl = document.getElementById('mic-status');
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mimeType = pickSupportedMimeType();
+            sampleRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+            const usedType = sampleRecorder.mimeType || mimeType || 'audio/webm';
+            sampleChunks = [];
+
+            sampleRecorder.ondataavailable = e => { if (e.data.size > 0) sampleChunks.push(e.data); };
+            sampleRecorder.onstop = async () => {
+                stream.getTracks().forEach(t => t.stop());
+                statusEl.innerText = 'Transcribing test sample with Whisper...';
+                statusEl.style.color = '#2563eb';
+
+                const blob = new Blob(sampleChunks, { type: usedType });
+                const url = URL.createObjectURL(blob);
+                document.getElementById('sample-audio').src = url;
+
+                let text = '';
+                try {
+                    if (transcriber) {
+                        const out = await transcriber(url);
+                        text = (out.text || '').trim();
+                    }
+                } catch (e) { console.error(e); }
+
+                document.getElementById('sample-result').style.display = 'block';
+                document.getElementById('sample-text').innerText = text ? `"${text}"` : '(No speech detected — speak closer to your mic)';
+                statusEl.innerText = text ? 'Voice check passed!' : 'No speech detected. Please check your mic input.';
+                statusEl.style.color = text ? '#059669' : '#e11d48';
+
+                document.getElementById('btn-sample-rec').style.display = 'inline-block';
+                document.getElementById('btn-sample-stop').style.display = 'none';
+            };
+
+            sampleRecorder.start();
+            statusEl.innerText = 'Recording... Try saying: "The chef served a delicious entree at the boutique buffet."';
+            statusEl.style.color = '#e11d48';
+            document.getElementById('btn-sample-rec').style.display = 'none';
+            document.getElementById('btn-sample-stop').style.display = 'inline-block';
+        } catch (e) {
+            statusEl.innerText = 'Unable to access microphone.';
+            statusEl.style.color = '#e11d48';
+        }
+    });
+
+    document.getElementById('btn-sample-stop').addEventListener('click', () => {
+        if (sampleRecorder && sampleRecorder.state === 'recording') {
+            sampleRecorder.stop();
+        }
+    });
+
+    document.getElementById('btn-to-overview').addEventListener('click', () => {
+        const grid = document.getElementById('overview-cards');
+        grid.innerHTML = assessmentParts.map(p => `
+            <div class="part-card">
+                <div>
+                    <span class="part-tag">${p.ruleLabel}</span>
+                    <h3 style="margin: 0 0 8px; font-size: 15.5px; color: var(--navy);">${p.title}</h3>
+                    <p style="margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.55;">${p.shortTask}</p>
+                </div>
+                <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 12px; font-weight: 700; color: var(--teal);">
+                    ${p.items.length} Spoken Task${p.items.length > 1 ? 's' : ''}
+                </div>
+            </div>
+        `).join('');
+        showScreen('screen-overview');
+    });
+
+    document.getElementById('btn-begin-test').addEventListener('click', () => {
+        appState.partIdx = 0;
+        appState.itemIdx = 0;
+        appState.records = [];
+        loadPartIntro();
+    });
+
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(el => el.classList.remove('active-screen'));
+        document.getElementById(id).classList.add('active-screen');
+    }
+
+    // ==========================================
+    // 4. PART INTRO & QUESTION WORKSPACE
+    // ==========================================
+    function loadPartIntro() {
+        if (appState.partIdx >= assessmentParts.length) {
+            buildFinalSummary();
+            return;
+        }
+        const part = assessmentParts[appState.partIdx];
+        document.getElementById('part-intro-badge').innerText = part.badge;
+        document.getElementById('part-intro-title').innerText = part.title;
+        document.getElementById('part-intro-sub').innerText = part.shortTask;
+        document.getElementById('part-intro-desc').innerText = part.directions;
+        document.getElementById('part-intro-ex1').innerText = part.examplePrompt;
+        document.getElementById('part-intro-ex2').innerText = part.exampleResponse;
+
+        const card = document.getElementById('part-intro-card');
+        card.classList.remove('animate-card');
+        void card.offsetWidth;
+        card.classList.add('animate-card');
+
+        showScreen('screen-part-intro');
+    }
+
+    document.getElementById('btn-read-directions').addEventListener('click', () => {
+        const part = assessmentParts[appState.partIdx];
+        speakEnglish(`${part.title}. ${part.directions}`);
+    });
+
+    document.getElementById('btn-enter-part').addEventListener('click', () => {
+        showScreen('screen-workspace');
+        renderWorkspaceItem();
+    });
+
+    function renderWorkspaceItem() {
+        stopAllTimers();
+        appState.canAdvance = false;
+
+        const part = assessmentParts[appState.partIdx];
+        const item = part.items[appState.itemIdx];
+
+        document.getElementById('ws-badge').innerText = part.badge;
+        document.getElementById('ws-title').innerText = part.title;
+        document.getElementById('ws-subtitle').innerText = part.shortTask;
+        document.getElementById('ws-counter').innerText = `Task ${appState.itemIdx + 1} of ${part.items.length}`;
+        document.getElementById('ws-topic').innerText = item.topic;
+
+        const panel = document.getElementById('ws-panel');
+        panel.classList.remove('animate-card');
+        void panel.offsetWidth;
+        panel.classList.add('animate-card');
+
+        // Render progress dots
+        const dotsEl = document.getElementById('ws-dots');
+        dotsEl.innerHTML = part.items.map((_, idx) => {
+            const cls = idx < appState.itemIdx ? 'done' : (idx === appState.itemIdx ? 'current' : '');
+            return `<div class="dot ${cls}"></div>`;
+        }).join('');
+
+        // Left prompt configuration
+        const leftLbl = document.getElementById('ws-left-label');
+        const bodyEl = document.getElementById('ws-prompt-body');
+        const footEl = document.getElementById('ws-prompt-footer');
+        const ttsBtn = document.getElementById('btn-tts-prompt');
+
+        if (part.id === 'P1') {
+            leftLbl.innerText = 'Read this paragraph aloud (≥ 70.0% score required):';
+            bodyEl.innerHTML = item.displayHtml;
+            footEl.style.display = 'block';
+            footEl.innerHTML = `<strong>Highlighted French-Origin Words &amp; Idioms (${item.frenchGuide.length}):</strong> ` +
+                item.frenchGuide.map(g => `<span style="font-weight:600; color:#92400e;">${g.word}</span>`).join(' • ');
+            ttsBtn.style.display = 'none';
+        } else if (part.id === 'P2') {
+            leftLbl.innerText = 'Identify & explain the error in 30 seconds:';
+            bodyEl.innerHTML = `
+                <span style="display:inline-block; background:#ffe4e6; color:#9f1239; font-size:11px; font-weight:800; padding:3px 9px; border-radius:6px; margin-bottom:10px; text-transform:uppercase;">
+                    Sentence with Grammar Mistake
+                </span><br>
+                "${item.incorrect}"
+            `;
+            footEl.style.display = 'block';
+            footEl.innerHTML = '<strong>Task:</strong> State what the error is, explain the grammar rule (<em>used to / would</em> or <em>causative have / get</em>), and say the corrected sentence.';
+            ttsBtn.style.display = 'none';
+        } else if (part.id === 'P3') {
+            leftLbl.innerText = 'Movie Experience Question:';
+            bodyEl.innerHTML = `"${item.prompt}"`;
+            footEl.style.display = 'block';
+            footEl.innerHTML = `
+                <strong>Suggested Conversational Discourse Markers:</strong>
+                <div class="marker-pill-bank">
+                    ${item.suggestedMarkers.map(m => `<span class="marker-chip">${m}</span>`).join('')}
+                </div>
+            `;
+            ttsBtn.style.display = 'inline-block';
+        }
+
+        // Reset right recorder & feedback panel
+        document.getElementById('ws-feedback').style.display = 'none';
+        document.getElementById('ws-timer-track').style.display = 'none';
+        document.getElementById('ws-timer-text').style.display = 'none';
+
+        const startBtn = document.getElementById('btn-rec-start');
+        startBtn.style.display = 'inline-block';
+        startBtn.disabled = false;
+        startBtn.innerText = part.id === 'P2' ? '🎙 Start 30s Explanation' : '🎙 Start Recording';
+
+        const stopBtn = document.getElementById('btn-rec-stop');
+        stopBtn.style.display = 'none';
+        stopBtn.disabled = false;
+
+        const nextBtn = document.getElementById('btn-ws-next');
+        nextBtn.disabled = true;
+        const isFinalItem = appState.partIdx === assessmentParts.length - 1 && appState.itemIdx === part.items.length - 1;
+        nextBtn.innerText = isFinalItem ? 'Finish & View Report →' : 'Next Item →';
+
+        document.getElementById('ws-lock-hint').innerText = part.id === 'P1'
+            ? '🔒 Accuracy Gate: Score at least 70.0% on this reading to unlock the next passage.'
+            : 'Record your spoken response to evaluate and unlock the next item.';
+
+        updateMicVisual('idle', 'Ready to record');
+    }
+
+    document.getElementById('btn-tts-prompt').addEventListener('click', () => {
+        const part = assessmentParts[appState.partIdx];
+        const item = part.items[appState.itemIdx];
+        if (part.id === 'P3') speakEnglish(item.prompt);
+    });
+
+    function speakEnglish(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = 0.94;
+            window.speechSynthesis.speak(utter);
+        }
+    }
+    window.speakEnglish = speakEnglish;
+
+    // ==========================================
+    // 5. RECORDING & WHISPER TRANSCRIPTION
+    // ==========================================
+    document.getElementById('btn-rec-start').addEventListener('click', () => {
+        if (isRecording) return;
+        const part = assessmentParts[appState.partIdx];
+        const item = part.items[appState.itemIdx];
+        beginRecording(part.timerSeconds, item);
+    });
+
+    async function beginRecording(seconds, itemData) {
+        document.getElementById('ws-feedback').style.display = 'none';
+        document.getElementById('btn-rec-start').style.display = 'none';
+
+        updateMicVisual('recording', `Recording... (${seconds}s limit)`);
+
+        const timerText = document.getElementById('ws-timer-text');
+        timerText.style.display = 'block';
+        let left = seconds;
+        timerText.innerText = `00:${String(left).padStart(2, '0')}`;
+
+        timerInterval = setInterval(() => {
+            left--;
+            if (left >= 0) {
+                timerText.innerText = `00:${String(left).padStart(2, '0')}`;
+            }
+        }, 1000);
+
+        const track = document.getElementById('ws-timer-track');
+        const fill = document.getElementById('ws-timer-fill');
+        track.style.display = 'block';
+        fill.style.transition = 'none';
+        fill.style.width = '100%';
+        setTimeout(() => {
+            fill.style.transition = `width ${seconds}s linear`;
+            fill.style.width = '0%';
+        }, 50);
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mimeType = pickSupportedMimeType();
+            mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+            recorderMimeType = mediaRecorder.mimeType || mimeType || 'audio/webm';
+            audioChunks = [];
+            isRecording = true;
+
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+            mediaRecorder.onstop = () => finishAndTranscribe(stream, itemData);
+
+            mediaRecorder.start();
+            timerTimeout = setTimeout(() => {
+                if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
+            }, seconds * 1000);
+        } catch (err) {
+            console.error('Recording failed:', err);
+            isRecording = false;
+            stopAllTimers();
+            updateMicVisual('idle', 'Microphone error — check permissions and retry.');
+            document.getElementById('btn-rec-start').style.display = 'inline-block';
+        }
+    }
+
+    document.getElementById('btn-rec-stop').addEventListener('click', () => {
+        const stopBtn = document.getElementById('btn-rec-stop');
+        if (stopBtn.disabled) return;
+        stopBtn.disabled = true;
+        stopAllTimers();
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+            mediaRecorder.stop();
+        }
+    });
+
+    function stopAllTimers() {
+        clearTimeout(timerTimeout);
+        clearInterval(timerInterval);
+    }
+
+    async function finishAndTranscribe(stream, itemData) {
+        isRecording = false;
+        stopAllTimers();
+        stream.getTracks().forEach(t => t.stop());
+
+        document.getElementById('ws-timer-track').style.display = 'none';
+        document.getElementById('ws-timer-text').style.display = 'none';
+        updateMicVisual('processing', 'Transcribing with Whisper AI...');
+
+        const blob = new Blob(audioChunks, { type: recorderMimeType || 'audio/webm' });
+        if (currentAudioUrl) {
+            try { URL.revokeObjectURL(currentAudioUrl); } catch (e) {}
+        }
+        const audioUrl = URL.createObjectURL(blob);
+        currentAudioUrl = audioUrl;
+
+        let transcript = '';
+        try {
+            if (transcriber) {
+                const output = await transcriber(audioUrl);
+                transcript = (output.text || '').trim();
+            }
+        } catch (e) {
+            console.error('Whisper error:', e);
+        }
+
+        const cleaned = transcript
+            .replace(/\[.*?\]/g, ' ')
+            .replace(/\(.*?\)/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+        updateMicVisual('idle', 'Recording complete.');
+        const startBtn = document.getElementById('btn-rec-start');
+        startBtn.style.display = 'inline-block';
+        startBtn.innerText = '🎙 Record Again';
+
+        evaluateSpokenOutput(cleaned, audioUrl, itemData);
+    }
+
+    // ==========================================
+    // 6. EVALUATION ENGINE (DIACRITIC-SAFE FOR FRENCH WORDS)
+    // ==========================================
+    function normalizeText(str) {
+        return str
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '') // Strips accents like résumé -> resume, entrée -> entree, naïve -> naive
+            .toLowerCase()
+            .replace(/[\u2018\u2019]/g, "'")
+            .replace(/\bdon't\b/g, 'do not')
+            .replace(/\bdoesn't\b/g, 'does not')
+            .replace(/\bdidn't\b/g, 'did not')
+            .replace(/\bhaven't\b/g, 'have not')
+            .replace(/\bhasn't\b/g, 'has not')
+            .replace(/\bwouldn't\b/g, 'would not')
+            .replace(/\bi'm\b/g, 'i am')
+            .replace(/\bhe's\b/g, 'he is')
+            .replace(/\bshe's\b/g, 'she is')
+            .replace(/\bit's\b/g, 'it is')
+            .replace(/\bwe're\b/g, 'we are')
+            .replace(/\bthey're\b/g, 'they are')
+            .replace(/\bi've\b/g, 'i have')
+            .replace(/-/g, ' ')
+            .replace(/[^a-z0-9\s]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function wordSimilarity(a, b) {
+        if (a === b) return 1;
+        const la = a.length, lb = b.length;
+        if (!la || !lb) return 0;
+        const dp = Array.from({ length: la + 1 }, () => Array(lb + 1).fill(0));
+        for (let i = 0; i <= la; i++) dp[i][0] = i;
+        for (let j = 0; j <= lb; j++) dp[0][j] = j;
+        for (let i = 1; i <= la; i++) {
+            for (let j = 1; j <= lb; j++) {
+                const c = a[i - 1] === b[j - 1] ? 0 : 1;
+                dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + c);
+            }
+        }
+        return 1 - dp[la][lb] / Math.max(la, lb);
+    }
+
+    function scoreReadingPassage(targetText, spokenText) {
+        const targetWords = normalizeText(targetText).split(' ').filter(Boolean);
+        const spokenWords = normalizeText(spokenText).split(' ').filter(Boolean);
+
+        if (targetWords.length === 0) return { score: 100, diff: [], effortBonus: 0 };
+        if (spokenWords.length === 0) {
+            return {
+                score: 0,
+                diff: targetWords.map(w => ({ word: w, ok: false })),
+                effortBonus: 0
+            };
+        }
+
+        const m = targetWords.length;
+        const n = spokenWords.length;
+        const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+        for (let i = 1; i <= m; i++) {
+            for (let j = 1; j <= n; j++) {
+                const cost = targetWords[i - 1] === spokenWords[j - 1] ? 0 : 1;
+                dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+            }
+        }
+
+        const matched = Array(m).fill(false);
+        const usedSpoken = Array(n).fill(false);
+        let i = m, j = n;
+        while (i > 0 && j > 0) {
+            if (targetWords[i - 1] === spokenWords[j - 1]) {
+                matched[i - 1] = true;
+                usedSpoken[j - 1] = true;
+                i--;
+                j--;
+            } else if (dp[i - 1][j - 1] <= dp[i - 1][j] && dp[i - 1][j - 1] <= dp[i][j - 1]) {
+                i--;
+                j--;
+            } else if (dp[i - 1][j] <= dp[i][j - 1]) {
+                i--;
+            } else {
+                j--;
+            }
+        }
+
+        let exactCount = 0;
+        let nearCredit = 0;
+        for (let idx = 0; idx < m; idx++) {
+            if (matched[idx]) {
+                exactCount++;
+            } else {
+                let best = 0;
+                for (let s = 0; s < n; s++) {
+                    if (!usedSpoken[s]) {
+                        const sim = wordSimilarity(targetWords[idx], spokenWords[s]);
+                        if (sim > best) best = sim;
+                    }
+                }
+                if (best >= 0.65) nearCredit += 0.6;
+            }
+        }
+
+        const basePct = ((exactCount + nearCredit) / m) * 100;
+        const completionRatio = Math.min(1, n / m);
+        const effortBonus = (exactCount >= 3 && completionRatio >= 0.5)
+            ? Math.round(completionRatio * 10 * 10) / 10
+            : 0;
+
+        const score = Math.min(100, Math.round((basePct + effortBonus) * 10) / 10);
+        const diff = targetWords.map((w, idx) => ({ word: w, ok: matched[idx] }));
+        return { score, diff, effortBonus };
+    }
+
+    function scoreKeywordResponse(transcript, keywords, isDiscourseMode = false) {
+        const norm = normalizeText(transcript || '');
+        const hits = [];
+        const misses = [];
+
+        keywords.forEach(kw => {
+            const nKw = normalizeText(kw);
+            if (nKw && norm.includes(nKw)) {
+                hits.push(kw);
+            } else {
+                misses.push(kw);
+            }
+        });
+
+        const wordCount = norm.split(' ').filter(Boolean).length;
+        if (wordCount < 3) {
+            return { score: 10, hits, misses };
+        }
+
+        if (isDiscourseMode) {
+            // In movie open-ended answers, using 2-3 natural discourse markers + solid sentence length earns high marks
+            const markerPoints = Math.min(60, hits.length * 22);
+            const fluencyPoints = Math.min(40, Math.round((wordCount / 22) * 40));
+            return { score: Math.min(100, Math.max(35, markerPoints + fluencyPoints)), hits, misses };
+        } else {
+            const kwRatio = hits.length / Math.max(1, keywords.length);
+            const lengthBonus = wordCount >= 12 ? 22 : (wordCount >= 6 ? 10 : 0);
+            const score = Math.min(100, Math.max(35, Math.round(kwRatio * 125 + lengthBonus)));
+            return { score, hits, misses };
+        }
+    }
+
+    function evaluateSpokenOutput(transcript, audioUrl, itemData) {
+        const part = assessmentParts[appState.partIdx];
+        const fbBox = document.getElementById('ws-feedback');
+        const fbPill = document.getElementById('fb-pill');
+        const fbHead = document.getElementById('fb-headline');
+        const fbTrans = document.getElementById('fb-transcript');
+        const fbAudioBox = document.getElementById('fb-audio-box');
+        const fbAudio = document.getElementById('fb-audio');
+        const fbDetails = document.getElementById('fb-details');
+        const nextBtn = document.getElementById('btn-ws-next');
+        const lockHint = document.getElementById('ws-lock-hint');
+
+        fbBox.style.display = 'block';
+        fbTrans.innerText = transcript
+            ? `"${transcript}"`
+            : 'No speech detected (0%). Play back your audio below and speak clearly into the microphone.';
+
+        if (audioUrl) {
+            fbAudio.src = audioUrl;
+            fbAudioBox.style.display = 'block';
+        } else {
+            fbAudioBox.style.display = 'none';
+        }
+
+        const recordKey = `${part.id}_${appState.itemIdx}`;
+
+        if (part.id === 'P1') {
+            const { score, diff, effortBonus } = scoreReadingPassage(itemData.rawText, transcript);
+            const passed = score >= 70.0;
+
+            saveRecord(recordKey, {
+                partId: 'P1',
+                topic: itemData.topic,
+                prompt: itemData.rawText,
+                frenchGuide: itemData.frenchGuide,
+                transcript: transcript || 'No speech detected',
+                score,
+                passed
+            });
+
+            const tokensHtml = diff.map(d =>
+                d.ok ? `<span class="tok-ok">${d.word}</span>` : `<span class="tok-miss">${d.word}</span>`
+            ).join('');
+
+            const guideHtml = itemData.frenchGuide.map(g => `
+                <div class="pron-item">
+                    <div>
+                        <strong style="color: #78350f;">${g.word}</strong>
+                        <span style="color: #92400e;"> → ${g.phonetic}</span>
+                    </div>
+                    <button class="btn-mini-audio" onclick="speakEnglish('${g.word.replace(/'/g, "\\'")}')">🔊 Hear</button>
+                </div>
+            `).join('');
+
+            const effortText = effortBonus > 0 ? ` (+${effortBonus.toFixed(1)}% spoken effort credit)` : '';
+
+            fbDetails.innerHTML = `
+                <div style="font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px;">
+                    Word-by-Word Comparison${effortText}:
+                </div>
+                <div class="word-grid">${tokensHtml}</div>
+                <div class="key-card" style="border-left-color: #f59e0b;">
+                    <strong style="color: #92400e; display: block; margin-bottom: 4px;">
+                        French-Origin Vocabulary Pronunciation Guide (Click 🔊 to listen):
+                    </strong>
+                    <div class="pron-guide-grid">${guideHtml}</div>
+                </div>
+            `;
+
+            if (passed) {
+                fbBox.className = 'feedback-box pass';
+                fbPill.className = 'score-tag tag-pass';
+                fbPill.innerText = `Score: ${score.toFixed(1)}% • PASSED`;
+                fbHead.style.color = '#065f46';
+                fbHead.innerText = 'Passed (≥ 70.0%)! Next reading unlocked.';
+                appState.canAdvance = true;
+                nextBtn.disabled = false;
+                lockHint.innerText = '✅ Passed! Practice any highlighted French words above, then click Next Item.';
+            } else {
+                fbBox.className = 'feedback-box fail';
+                fbPill.className = 'score-tag tag-fail';
+                fbPill.innerText = `Score: ${score.toFixed(1)}% • TRY AGAIN`;
+                fbHead.style.color = '#9f1239';
+                fbHead.innerText = 'Below 70.0% required score. Practice the French words below and record again.';
+                appState.canAdvance = false;
+                nextBtn.disabled = true;
+                lockHint.innerText = `⛔ Score: ${score.toFixed(1)}%. Reach at least 70.0% to unlock the next reading.`;
+            }
+
+        } else if (part.id === 'P2') {
+            const { score, hits, misses } = scoreKeywordResponse(transcript, itemData.keywords, false);
+
+            saveRecord(recordKey, {
+                partId: 'P2',
+                topic: itemData.topic,
+                prompt: itemData.incorrect,
+                correctSentence: itemData.correct,
+                explanation: itemData.explanation,
+                transcript: transcript || 'No speech detected',
+                score,
+                passed: true
+            });
+
+            fbBox.className = 'feedback-box neutral';
+            fbPill.className = 'score-tag tag-info';
+            fbPill.innerText = `Grammar Diagnosis: ${score}%`;
+            fbHead.style.color = '#1e3a8a';
+            fbHead.innerText = `${hits.length} of ${itemData.keywords.length} grammar terms detected`;
+
+            fbDetails.innerHTML = `
+                <div style="margin-bottom: 10px;">
+                    <div style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px;">Recognized Grammar Keywords:</div>
+                    <div>${hits.length ? hits.map(k => `<span class="kw-hit">✓ ${k}</span>`).join('') : '<span style="font-size:12px; color:#64748b;">None detected</span>'}</div>
+                    <div style="font-size: 12px; font-weight: 700; color: #64748b; margin: 8px 0 4px;">Other Helpful Terms:</div>
+                    <div>${misses.map(k => `<span class="kw-miss">${k}</span>`).join('')}</div>
+                </div>
+                <div class="key-card">
+                    <strong style="color: var(--success); display: block; margin-bottom: 4px;">✓ Corrected Sentence:</strong>
+                    <div style="font-weight: 700; color: #0f172a; margin-bottom: 8px;">"${itemData.correct}"</div>
+                    <strong style="color: var(--primary); display: block; margin-bottom: 2px;">Grammar Explanation:</strong>
+                    <div>${itemData.explanation}</div>
+                </div>
+            `;
+
+            appState.canAdvance = true;
+            nextBtn.disabled = false;
+            lockHint.innerText = 'Review the correction and rule above, then click Next Item.';
+
+        } else if (part.id === 'P3') {
+            const { score, hits } = scoreKeywordResponse(transcript, itemData.keywords, true);
+
+            saveRecord(recordKey, {
+                partId: 'P3',
+                topic: itemData.topic,
+                prompt: itemData.prompt,
+                sampleAnswer: itemData.sampleAnswer,
+                detectedMarkers: hits,
+                transcript: transcript || 'No speech detected',
+                score,
+                passed: true
+            });
+
+            fbBox.className = 'feedback-box pass';
+            fbPill.className = 'score-tag tag-pass';
+            fbPill.innerText = `Fluency & Markers: ${score}%`;
+            fbHead.style.color = '#065f46';
+            fbHead.innerText = `${hits.length} conversational discourse marker${hits.length === 1 ? '' : 's'} detected`;
+
+            fbDetails.innerHTML = `
+                <div style="margin-bottom: 10px;">
+                    <div style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px;">Conversational Discourse Markers Used:</div>
+                    <div>${hits.length ? hits.map(k => `<span class="kw-hit">✓ ${k}</span>`).join('') : '<span style="font-size:12px; color:#64748b;">No target discourse markers detected (try using "honestly", "actually", "you know", or "I mean")</span>'}</div>
+                </div>
+                <div class="key-card">
+                    <strong style="color: var(--primary); display: block; margin-bottom: 4px;">Model Conversational Response:</strong>
+                    <div style="font-style: italic; color: #334155;">"${itemData.sampleAnswer}"</div>
+                </div>
+            `;
+
+            appState.canAdvance = true;
+            nextBtn.disabled = false;
+            lockHint.innerText = 'Compare your response with the model answer above, then click Next Item.';
+        }
+    }
+
+    function saveRecord(key, data) {
+        const idx = appState.records.findIndex(r => r.key === key);
+        const item = { key, ...data };
+        if (idx >= 0) appState.records[idx] = item;
+        else appState.records.push(item);
+    }
+
+    document.getElementById('btn-ws-next').addEventListener('click', () => {
+        if (!appState.canAdvance) return;
+        const part = assessmentParts[appState.partIdx];
+        appState.itemIdx++;
+        if (appState.itemIdx >= part.items.length) {
+            appState.partIdx++;
+            appState.itemIdx = 0;
+            loadPartIntro();
+        } else {
+            renderWorkspaceItem();
+        }
+    });
+
+    function updateMicVisual(mode, label) {
+        const icon = document.getElementById('ws-mic-icon');
+        const status = document.getElementById('ws-rec-status');
+        const stopBtn = document.getElementById('btn-rec-stop');
+
+        icon.classList.remove('recording');
+        if (mode === 'idle') {
+            status.innerText = label;
+            status.style.color = 'var(--text-muted)';
+            stopBtn.style.display = 'none';
+        } else if (mode === 'recording') {
+            icon.classList.add('recording');
+            status.innerText = label;
+            status.style.color = 'var(--accent)';
+            stopBtn.style.display = 'inline-block';
+            stopBtn.disabled = false;
+        } else if (mode === 'processing') {
+            status.innerText = label;
+            status.style.color = 'var(--teal)';
+            stopBtn.style.display = 'none';
+        }
+    }
+
+    // ==========================================
+    // 7. FINAL SUMMARY REPORT & ANSWER KEY
+    // ==========================================
+    function buildFinalSummary() {
+        showScreen('screen-summary');
+
+        const p1 = appState.records.filter(r => r.partId === 'P1');
+        const p2 = appState.records.filter(r => r.partId === 'P2');
+        const p3 = appState.records.filter(r => r.partId === 'P3');
+
+        const avg1 = p1.length ? p1.reduce((s, r) => s + r.score, 0) / p1.length : 0;
+        const avg2 = p2.length ? p2.reduce((s, r) => s + r.score, 0) / p2.length : 0;
+        const avg3 = p3.length ? p3.reduce((s, r) => s + r.score, 0) / p3.length : 0;
+        const overall = (avg1 + avg2 + avg3) / 3;
+
+        const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const idTag = appState.studentId ? ` • ID: ${appState.studentId}` : '';
+        document.getElementById('sum-meta').innerText = `Student: ${appState.studentName}${idTag} • Group: ${appState.studentGroup} • Date: ${dateStr}`;
+
+        document.getElementById('stat-overall').innerText = `${Math.round(overall)}%`;
+        document.getElementById('stat-p1').innerText = `${avg1.toFixed(1)}%`;
+        document.getElementById('stat-p2').innerText = `${Math.round(avg2)}%`;
+        document.getElementById('stat-p3').innerText = `${Math.round(avg3)}%`;
+
+        const totalMarkers = p3.reduce((sum, r) => sum + (r.detectedMarkers ? r.detectedMarkers.length : 0), 0);
+
+        document.getElementById('sum-feedback-list').innerHTML = `
+            <li><strong>Part 1 (French-Origin Vocabulary &amp; Idioms):</strong> Completed all 3 passages with an average spoken reading score of <strong>${avg1.toFixed(1)}%</strong>.</li>
+            <li><strong>Part 2 (Used to / Would &amp; Causative Have / Get):</strong> Averaged <strong>${Math.round(avg2)}%</strong> across 6 spoken error explanations.</li>
+            <li><strong>Part 3 (Movie Experiences &amp; Conversational Discourse Markers):</strong> Averaged <strong>${Math.round(avg3)}%</strong> with <strong>${totalMarkers}</strong> discourse markers recognized across 5 open-ended responses.</li>
+        `;
+
+        const keyEl = document.getElementById('sum-answer-key');
+        let html = '';
+
+        html += `<h4 style="color: var(--primary); margin: 14px 0 8px;">Part 1: French-Origin Readings &amp; Pronunciation Keys</h4>`;
+        p1.forEach(r => {
+            const wordsList = r.frenchGuide.map(g => `${g.word} (<em>${g.phonetic}</em>)`).join(', ');
+            html += `
+                <div class="review-block">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <strong>${r.topic}</strong>
+                        <span style="color:var(--success); font-weight:700;">Score: ${r.score.toFixed(1)}%</span>
+                    </div>
+                    <div style="color:#475569; margin-bottom:6px;"><strong>Passage:</strong> ${r.prompt}</div>
+                    <div style="background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:6px;">
+                        <strong>Your Whisper Transcript:</strong> "${r.transcript}"
+                    </div>
+                    <div style="font-size:12.5px; color:#92400e;"><strong>Target French Loanwords &amp; Idioms:</strong> ${wordsList}</div>
+                </div>
+            `;
+        });
+
+        html += `<h4 style="color: var(--primary); margin: 18px 0 8px;">Part 2: Used to / Would &amp; Causatives — Official Corrections</h4>`;
+        p2.forEach(r => {
+            html += `
+                <div class="review-block">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <strong>${r.topic}</strong>
+                        <span style="color:var(--primary); font-weight:700;">Score: ${r.score}%</span>
+                    </div>
+                    <div style="color:#9f1239;"><strong>Incorrect:</strong> "${r.prompt}"</div>
+                    <div style="color:#065f46; font-weight:700; margin:4px 0;"><strong>✓ Corrected:</strong> "${r.correctSentence}"</div>
+                    <div style="color:#334155; margin-bottom:6px;"><strong>Rule:</strong> ${r.explanation}</div>
+                    <div style="background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0;">
+                        <strong>Your Spoken Explanation:</strong> "${r.transcript}"
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `<h4 style="color: var(--primary); margin: 18px 0 8px;">Part 3: Movie Experiences &amp; Conversational Discourse Markers</h4>`;
+        p3.forEach(r => {
+            html += `
+                <div class="review-block">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <strong>${r.topic}</strong>
+                        <span style="color:var(--teal); font-weight:700;">Score: ${r.score}%</span>
+                    </div>
+                    <div style="font-weight:600; margin-bottom:6px;"><strong>Question:</strong> "${r.prompt}"</div>
+                    <div style="background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:6px;">
+                        <strong>Your Spoken Answer:</strong> "${r.transcript}"
+                    </div>
+                    <div style="font-size:12.5px; color:#475569; font-style:italic;">
+                        <strong>Model Sample Response:</strong> "${r.sampleAnswer}"
+                    </div>
+                </div>
+            `;
+        });
+
+        keyEl.innerHTML = html;
+    }
+</script>
+</body>
+</html>
